@@ -1,0 +1,69 @@
+name: Update ATS results
+
+on:
+  schedule:
+    # Thursday night kickoff finishes Friday morning UTC.
+    - cron: "0 1,3,5 * * 5"
+    # Friday games (Thanksgiving / Christmas Eve) and Saturday late-season slates.
+    - cron: "0 18,20,22 * * 5"
+    - cron: "0 0,2 * * 6"
+    - cron: "0 18,20,22 * * 6"
+    - cron: "0 0,2,4 * * 0"
+    # Sunday afternoon / night games, including Sunday night into Monday UTC.
+    - cron: "0 18,20,22 * * 0"
+    - cron: "0 0,2,4,6 * * 1"
+    # Monday night, plus Tuesday morning UTC after late finishes.
+    - cron: "0 1,3,5,7 * * 2"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: NFL week to update (defaults to config.json currentWeek)
+        required: false
+        type: string
+      dry_run:
+        description: Grade games and print winners without committing results.csv
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-results:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Grade completed games
+        env:
+          INPUT_WEEK: ${{ github.event.inputs.week }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "${INPUT_WEEK}" ]; then
+            args+=(--week "${INPUT_WEEK}")
+          fi
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python3 scripts/update_results.py "${args[@]}"
+
+      - name: Commit results.csv when it changed
+        if: github.event.inputs.dry_run != true && github.event.inputs.dry_run != 'true'
+        run: |
+          if git diff --quiet -- results.csv; then
+            echo "No results.csv changes; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results.csv
+          git commit -m "Update results.csv with ATS winners"
+          git push
