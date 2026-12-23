@@ -40,6 +40,6 @@ python3 scripts/update_results.py --week 15
 
 ### GitHub Actions
 
-`.github/workflows/update-results.yml` runs the script on a schedule during NFL game windows (Thursday through Monday nights, plus Friday/Saturday late-season and holiday games) and can also be started from the Actions tab.
+`.github/workflows/update-results.yml` runs the script eight times a week, once after each game block has ended (Thursday night, Friday afternoon/evening holiday slots, Saturday late-season games, Sunday afternoon/late/night, and Monday night). It can also be started from the Actions tab.
 
 Manual runs accept optional **week** and **dry_run** inputs. When `results.csv` changes, the workflow commits and pushes as `github-actions[bot]`. No-op runs exit without a commit.
