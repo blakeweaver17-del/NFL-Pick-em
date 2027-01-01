@@ -2,22 +2,26 @@ name: Update ATS results
 
 on:
   schedule:
-    # Post-Thursday Night Football (Fri 12:00 AM EST)
-    - cron: "0 5 * * 5"
-    # Post-Friday afternoon / holiday 1:00 PM slot (Fri 5:00 PM EST)
-    - cron: "0 22 * * 5"
-    # Post-Friday 4:30 PM slot (Fri 9:00 PM EST)
-    - cron: "0 2 * * 6"
-    # Post-Saturday late-season slate / Sat night (Sun 12:00 AM EST)
-    - cron: "0 5 * * 0"
-    # Post-Sunday 1:00 PM block (Sun 5:00 PM EST)
-    - cron: "0 22 * * 0"
-    # Post-Sunday 4:05 / 4:25 PM block (Sun 8:30 PM EST)
-    - cron: "30 1 * * 1"
-    # Post-Sunday Night Football (Mon 12:30 AM EST)
-    - cron: "30 5 * * 1"
-    # Post-Monday Night Football (Tue 12:30 AM EST)
-    - cron: "30 5 * * 2"
+    # Sat 4:30 PM WAS@JAX ends ~7:45 PM: Sat 8:00 PM EST
+    - cron: "0 1 * * 0"
+    # Sat 4:30 PM WAS@JAX ends ~7:45 PM: Sat 8:45 PM EST
+    - cron: "45 1 * * 0"
+    # Sun 1:00 PM block (NO@ATL, IND@CLE, NYG@DAL, MIN@NYJ, LAR@TB, SEA@CAR) ends ~4:15 PM: Sun 4:30 PM EST
+    - cron: "30 21 * * 0"
+    # Sun 1:00 PM block ends ~4:15 PM: Sun 5:15 PM EST
+    - cron: "15 22 * * 0"
+    # Sun 4:25 PM DET@CHI ends ~7:45 PM: Sun 8:00 PM EST
+    - cron: "0 1 * * 1"
+    # Sun 4:25 PM DET@CHI ends ~7:45 PM: Sun 8:45 PM EST
+    - cron: "45 1 * * 1"
+    # SNF 8:20 PM DEN@NE ends ~11:45 PM: Mon 12:00 AM EST
+    - cron: "0 5 * * 1"
+    # SNF 8:20 PM DEN@NE ends ~11:45 PM: Mon 12:45 AM EST
+    - cron: "45 5 * * 1"
+    # MNF 8:15 PM HOU@GB ends ~11:40 PM: Tue 12:00 AM EST
+    - cron: "0 5 * * 2"
+    # MNF 8:15 PM HOU@GB ends ~11:40 PM: Tue 12:45 AM EST
+    - cron: "45 5 * * 2"
   workflow_dispatch:
     inputs:
       week:
